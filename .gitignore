@@ -57,3 +57,16 @@ desktop.ini
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# private shop data - never commit
+private/
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.csv
+issues.json
+labels.json
+milestones.json
+# fake test fixtures are allowed
+!**/fixtures/**

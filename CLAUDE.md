@@ -51,6 +51,11 @@ Requirement text in `docs/prd/` is English; UI strings are Persian.
 8. Items with history are archived, never deleted.
 9. Do not guess requirements. If something is missing or conflicts with the PRD, ask me and
    list it; do not silently decide. Undecided items are in `60-open-questions.md`.
+10. Real shop data (the owner's Word/Excel product list, real prices, real stock counts) never
+    goes into the repo: not in code, tests, fixtures, seed data, issues, PR text or commit
+    messages. The owner keeps those files OUTSIDE the repo and gives you the path; read them
+    only when an issue needs it. Tests and seed data use obviously fake data, and only inside
+    a `fixtures/` folder.
 
 ## 5. Workflow
 - Each agent session works on ONE GitHub issue at a time (one session per side, server and
@@ -114,3 +119,17 @@ server/             Django backend + CLAUDE.md
 client/             React frontend + CLAUDE.md
 ```
 GLOSSARY.md and ADRs (phase 0): read them before any task once they exist.
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked as GitHub issues in nokia-kkk/Warehousing (via `gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` + `docs/adr/`, created lazily by `/domain-modeling`. See `docs/agents/domain.md`.
